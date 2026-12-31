@@ -66,6 +66,15 @@ public class EstudianteResource {
         return Response.ok(estudiante).build();
     }
 
-
+    @DELETE
+    @Path("/{id}")
+    @Transactional
+    public Response eliminar(@PathParam("id") Long id) {
+        boolean eliminado = Estudiante.deleteById(id);
+        if (!eliminado) {
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
+        return Response.noContent().build();
+    }
 
 }
