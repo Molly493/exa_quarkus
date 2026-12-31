@@ -45,6 +45,27 @@ public class EstudianteResource {
         return Response.created(location).entity(estudiante).build();
     }
 
+    @PUT
+    @Path("/{id}")
+    @Transactional
+    public Response actualizar(@PathParam("id") Long id, Estudiante datos) {
+        if (datos == null) {
+            return Response.status(Response.Status.BAD_REQUEST).build();
+        }
+        Estudiante estudiante = Estudiante.findById(id);
+        if (estudiante == null) {
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
+        estudiante.nombres = datos.nombres;
+        estudiante.apellidos = datos.apellidos;
+        estudiante.ci = datos.ci;
+        estudiante.correo = datos.correo;
+        estudiante.carrera = datos.carrera;
+        estudiante.semestre = datos.semestre;
+
+        return Response.ok(estudiante).build();
+    }
+
 
 
 }
